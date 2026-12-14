@@ -7,6 +7,7 @@ import { AISection } from "./components/AISection";
 import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
 import { CommandPalette } from "./components/CommandPalette";
+import { Assistant } from "./components/Assistant";
 
 const stored = (k: string) => {
   try {
@@ -27,6 +28,7 @@ export default function App() {
   const [dark, setDark] = useState(() => stored("theme") !== "light");
   const [debug, setDebug] = useState(() => stored("debug") === "on");
   const [palette, setPalette] = useState(false);
+  const [chat, setChat] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -67,7 +69,14 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <CommandPalette open={palette} onClose={() => setPalette(false)} onTheme={toggleTheme} onDebug={toggleDebug} />
+      <CommandPalette
+        open={palette}
+        onClose={() => setPalette(false)}
+        onTheme={toggleTheme}
+        onDebug={toggleDebug}
+        onAssistant={() => setChat(true)}
+      />
+      <Assistant open={chat} setOpen={setChat} />
     </>
   );
 }

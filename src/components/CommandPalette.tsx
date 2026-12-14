@@ -8,9 +8,10 @@ type Props = {
   onClose: () => void;
   onTheme: () => void;
   onDebug: () => void;
+  onAssistant: () => void;
 };
 
-export function CommandPalette({ open, onClose, onTheme, onDebug }: Props) {
+export function CommandPalette({ open, onClose, onTheme, onDebug, onAssistant }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -24,10 +25,11 @@ export function CommandPalette({ open, onClose, onTheme, onDebug }: Props) {
       })),
       { label: "Toggle theme", hint: "action", run: onTheme },
       { label: "Toggle debug mode", hint: "action", run: onDebug },
+      { label: "Ask the assistant", hint: "action", run: onAssistant },
       { label: "Copy email", hint: "action", run: () => navigator.clipboard.writeText(profile.email) },
       { label: "Download resume", hint: "link", run: () => window.open(`${import.meta.env.BASE_URL}${profile.resumeUrl}`) },
     ],
-    [onTheme, onDebug],
+    [onTheme, onDebug, onAssistant],
   );
 
   const list = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));

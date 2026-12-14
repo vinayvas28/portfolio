@@ -279,3 +279,81 @@ export const education = {
   school: "MIT-ADT University, Pune",
   dates: "Aug 2021 – May 2025",
 };
+
+// Scripted assistant: fixed answers only, no AI model. Matched by keywords in the visitor's question.
+// An entry with an empty answer is hidden until you fill it in (nothing is ever made up).
+export type QA = { q: string; keywords: string[]; a: string; link?: { label: string; href: string } };
+
+export const assistant: { intro: string; fallback: string; qa: QA[] } = {
+  intro:
+    "Hi. I answer common recruiter questions about Vinay from a fixed set of answers he wrote. No AI model, so nothing is made up. Pick a question or type your own.",
+  fallback: "I don't have a written answer for that. Ask Vinay directly at vinayvas28@gmail.com, or try one of these:",
+  qa: [
+    {
+      q: "What did you do in production support?",
+      keywords: ["production", "support", "incident", "monitor", "orchestrator", "servicenow", "failure", "on-call", "oncall"],
+      a: "I monitored UiPath Orchestrator runs: 10–12 failures a day, most recovered by retry logic. For the rest, I compared the first error with the post-retry error in the logs to separate bot-side from user-side causes, raised ServiceNow incidents with that evidence, coordinated fixes with users across time zones, and re-ran the automation in debug mode to verify each fix.",
+      link: { label: "See the case study", href: "#work" },
+    },
+    {
+      q: "Are you open to relocation?",
+      keywords: ["relocat", "move", "relocation", "onsite", "on-site", "hybrid", "remote"],
+      a: "Yes, I'm open to relocation.",
+    },
+    {
+      q: "What is your notice period?",
+      keywords: ["notice", "join", "available", "availability", "start"],
+      a: "My notice period is open, so the start date is flexible.",
+    },
+    {
+      q: "What role are you looking for?",
+      keywords: ["role", "looking", "position", "seeking", "job", "cse", "customer success"],
+      a: "A Customer Success Engineer role. I'm also interested in cybersecurity and risk.",
+    },
+    {
+      q: "How much experience do you have?",
+      keywords: ["experience", "years", "worked", "background", "mks", "company"],
+      a: "Under 2 years at MKS Instruments, building and debugging full-stack and automation systems for internal Finance and HR users across Romania, Germany, Poland, South Korea and the US. Most recently Associate Engineer, Automation (RPA Center of Excellence), Jan–Sep 2026.",
+      link: { label: "See the timeline", href: "#experience" },
+    },
+    {
+      q: "How do you handle an escalation?",
+      keywords: ["escalat", "pressure", "difficult", "urgent", "customer", "stakeholder", "time zone", "timezone", "off-hours"],
+      a: "With evidence. I find the first error in the logs, check whether a retry changed it, decide bot-side or user-side, and raise the incident with that. I've covered off-hours support for global stakeholders, including raising ServiceNow incidents until 3 a.m.",
+    },
+    {
+      q: "What's a project you owned end to end?",
+      keywords: ["project", "owned", "end to end", "proud", "biggest", "vat", "built"],
+      a: "Romania VAT filing (ANAF D390/D394). I was the sole developer, from discovery to delivery. A monthly task of 300+ manual entries that took several hours now runs unattended in minutes. It saves after every value so a crash loses nothing, and resumes from the last filled row.",
+      link: { label: "See all case studies", href: "#work" },
+    },
+    {
+      q: "How do you use AI?",
+      keywords: ["ai", "llm", "model", "gpt", "claude", "ollama", "job hunter", "automation tool"],
+      a: "AI writes, Python decides. In my Daily Job Hunter, a local model invented requirements, so scoring moved to rule-based Python. The model only writes summaries, and each claim is checked against the source or dropped.",
+      link: { label: "See the AI section", href: "#ai" },
+    },
+    {
+      q: "What's your tech stack?",
+      keywords: ["stack", "skills", "tech", "language", "tools", "python", "react", "uipath", "power automate", "azure"],
+      a: "Python, JavaScript, SQL and React; Node.js/Express REST APIs on SQL Server; Azure, Docker and Git; UiPath, Power Automate (Cloud and Desktop) and Power Apps; ServiceNow and ITIL 4 for support work.",
+      link: { label: "See all skills", href: "#skills" },
+    },
+    {
+      q: "What's your education?",
+      keywords: ["education", "degree", "college", "university", "b.tech", "btech", "study"],
+      a: "B.Tech in Artificial Intelligence and Analytics, MIT-ADT University, Pune (Aug 2021 – May 2025).",
+    },
+    {
+      q: "Where are you based?",
+      keywords: ["based", "location", "where", "city", "live", "noida"],
+      a: "Noida, India.",
+    },
+    {
+      q: "How can I contact you?",
+      keywords: ["contact", "email", "reach", "resume", "cv", "linkedin", "call", "phone"],
+      a: "Email vinayvas28@gmail.com or message me on LinkedIn. My resume is linked at the top of the page.",
+      link: { label: "Go to contact", href: "#contact" },
+    },
+  ],
+};
