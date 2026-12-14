@@ -17,3 +17,7 @@ export function matchQuestion(input: string, qa: QA[]): QA | null {
   }
   return best;
 }
+
+// Greetings and pleasantries get a friendly reply and are never logged as unanswered questions.
+export const isSmallTalk = (input: string) =>
+  /^(h+i+|hey+|hello+|hiya|yo|namaste|good (morning|afternoon|evening|day)|thanks?|thank you|thx|ty|ok(ay)?|cool|great|nice|bye|goodbye|see you)( (there|vinay|bot|assistant))?[\s!.,?:)]*$/i.test(input.trim());

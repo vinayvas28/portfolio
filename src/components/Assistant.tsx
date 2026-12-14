@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { assistant, profile, type QA } from "../data/content";
-import { matchQuestion } from "../lib/matchQuestion";
+import { isSmallTalk, matchQuestion } from "../lib/matchQuestion";
 
 type Msg = { from: "me" | "bot"; text: string; link?: QA["link"]; chips?: boolean };
 
@@ -32,6 +32,11 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
   const ask = (question: string) => {
     const q = question.trim();
     if (!q) return;
+    if (isSmallTalk(q)) {
+      setMsgs((m) => [...m, { from: "me", text: q }, { from: "bot", text: assistant.smallTalk, chips: true }]);
+      setInput("");
+      return;
+    }
     const hit = matchQuestion(q, assistant.qa);
     const reply: Msg = !hit
       ? { from: "bot", text: assistant.fallback, chips: true }

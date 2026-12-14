@@ -284,7 +284,9 @@ export const education = {
 // An entry with an empty answer is hidden until you fill it in (nothing is ever made up).
 export type QA = { q: string; keywords: string[]; a: string; link?: { label: string; href: string } };
 
-export const assistant: { intro: string; fallback: string; logUrl: string; qa: QA[] } = {
+export const assistant: { intro: string; fallback: string; smallTalk: string; logUrl: string; qa: QA[] } = {
+  // Reply to greetings, thanks, "ok" etc. These are never logged to Jira.
+  smallTalk: "Hi! Ask me anything about Vinay's experience, skills or availability, or pick a question:",
   // Cloudflare Worker that logs unanswered questions as Jira tickets (see /worker). Empty = logging off.
   logUrl: "https://portfolio-assistant.vinayvas28.workers.dev",
   intro:
