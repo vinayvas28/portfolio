@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light tokens; .dark overrides. All text pairs checked for WCAG AA. */
+:root {
+  --bg: #f6f5f2;
+  --surface: #ecebe6;
+  --raised: #ffffff;
+  --ink: #16171a;
+  --muted: #55534e;
+  --line: #d9d7d0;
+  --accent: #9a5a00;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(154 90 0 / 0.1);
+}
+.dark {
+  --bg: #0d0e10;
+  --surface: #121316;
+  --raised: #17191c;
+  --ink: #e9e7e2;
+  --muted: #9a9893;
+  --line: #26282c;
+  --accent: #f0a23b;
+  --accent-ink: #0d0e10;
+  --accent-soft: rgb(240 162 59 / 0.1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Card hover: a soft spotlight that follows the cursor (set via --x/--y). */
+.spotlight {
+  background-image: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--accent-soft), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

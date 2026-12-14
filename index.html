@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vinay Vasishth | Customer Success Engineer</title>
+    <meta
+      name="description"
+      content="Vinay Vasishth: Customer Success Engineer in Noida. I investigate production failures from logs, separate bot-side from user-side causes, and build automations business teams trust."
+    />
+    <meta name="theme-color" content="#0D0E10" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Live URL assumes the repo is named "portfolio". og-image.png is still TODO (1200x630 in public/). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vinay Vasishth | Customer Success Engineer" />
+    <meta
+      property="og:description"
+      content="I investigate production failures from logs, separate bot-side from user-side causes, and escalate with evidence."
+    />
+    <meta property="og:url" content="https://vinayvas28.github.io/portfolio/" />
+    <meta property="og:image" content="https://vinayvas28.github.io/portfolio/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Set theme before first paint to avoid a flash of the wrong theme.
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
