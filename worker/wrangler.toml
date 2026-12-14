@@ -1,0 +1,12 @@
+name = "portfolio-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://vinayvas28.github.io"
+# JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_PROJECT_KEY are Worker secrets:
+# set them with `npx wrangler secret put <NAME>`. Never put them in this file.
+
+[[kv_namespaces]]
+binding = "KV"
+id = "5097c6b1cbfc4ccf85ca70a224723990"

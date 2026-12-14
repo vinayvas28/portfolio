@@ -38,6 +38,15 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
       : hit.a
         ? { from: "bot", text: hit.a, link: hit.link }
         : { from: "bot", text: NOT_YET };
+    if (!hit && assistant.logUrl) {
+      // Quietly log the unanswered question; the visitor sees the fallback either way.
+      fetch(assistant.logUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q.slice(0, 300), section: location.hash.slice(1) || undefined }),
+        keepalive: true,
+      }).catch(() => {});
+    }
     setMsgs((m) => [...m, { from: "me", text: q }, reply]);
     setInput("");
   };
@@ -125,6 +134,9 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
                 Ask
               </button>
             </form>
+            {assistant.logUrl && (
+              <p className="px-3 pb-3 font-mono text-[11px] text-muted">Unanswered questions are logged so Vinay can add answers.</p>
+            )}
           </m.section>
         )}
       </AnimatePresence>

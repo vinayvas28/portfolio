@@ -284,7 +284,9 @@ export const education = {
 // An entry with an empty answer is hidden until you fill it in (nothing is ever made up).
 export type QA = { q: string; keywords: string[]; a: string; link?: { label: string; href: string } };
 
-export const assistant: { intro: string; fallback: string; qa: QA[] } = {
+export const assistant: { intro: string; fallback: string; logUrl: string; qa: QA[] } = {
+  // Cloudflare Worker that logs unanswered questions as Jira tickets (see /worker). Empty = logging off.
+  logUrl: "https://portfolio-assistant.vinayvas28.workers.dev",
   intro:
     "Hi. I answer common recruiter questions about Vinay from a fixed set of answers he wrote. No AI model, so nothing is made up. Pick a question or type your own.",
   fallback: "I don't have a written answer for that. Ask Vinay directly at vinayvas28@gmail.com, or try one of these:",

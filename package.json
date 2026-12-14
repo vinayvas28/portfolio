@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check:assistant": "node scripts/check-assistant.ts"
+    "check:assistant": "node scripts/check-assistant.ts",
+    "check:worker": "node scripts/check-worker.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
