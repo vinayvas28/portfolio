@@ -7,4 +7,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   base: "/portfolio/",
   plugins: [react(), tailwindcss()],
+  // Changes every build; appended to the resume link so browsers never show a cached old PDF.
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
 });

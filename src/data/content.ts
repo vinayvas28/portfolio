@@ -10,7 +10,7 @@ export const profile = {
   intro:
     "Under 2 years building and debugging full-stack and automation systems for internal Finance and HR users across Romania, Germany, Poland, South Korea and the US.",
   interests: "Also interested in cybersecurity and risk.",
-  resumeUrl: "resume.pdf", // TODO: add public/resume.pdf
+  resumeUrl: `resume.pdf?v=${__BUILD_ID__}`, // file lives in public/resume.pdf
   email: "vinayvas28@gmail.com",
   linkedin: "https://www.linkedin.com/in/vinay-vasishth-a6135433b",
   github: "https://github.com/vinayvas28",
