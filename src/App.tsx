@@ -5,6 +5,7 @@ import { Experience } from "./components/Experience";
 import { CaseStudies } from "./components/CaseStudies";
 import { AISection } from "./components/AISection";
 import { Skills } from "./components/Skills";
+import { PixelScene } from "./components/PixelScene";
 import { Contact } from "./components/Contact";
 import { CommandPalette } from "./components/CommandPalette";
 import { Assistant } from "./components/Assistant";
@@ -67,6 +68,7 @@ export default function App() {
         <CaseStudies debug={debug} />
         <AISection />
         <Skills />
+        <PixelScene />
         <Contact />
       </main>
       <CommandPalette

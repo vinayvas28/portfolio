@@ -25,6 +25,12 @@ export const trace = [
   { code: "FIX", text: "Raise incident, fix, verify in debug mode." },
 ];
 
+// Pixel-art scene above Contact.
+export const pixelScene = {
+  caption: "Off-hours support, until 3 a.m.",
+  alt: "Pixel-art animation: at 3 a.m., a person at a desk sees an error in the logs and fixes it, while a cat sits beside the monitor.",
+};
+
 export const sections = [
   { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
