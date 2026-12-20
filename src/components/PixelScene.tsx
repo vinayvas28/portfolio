@@ -134,18 +134,15 @@ export function PixelScene() {
         <Px x={39} y={35} w={18} h={9} c="#2b2e34" />
         <Px x={46} y={44} w={4} h={4} c="#3a3d44" />
       </svg>
-      <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-xs text-muted">
-        {pixelScene.caption}
-        {!reduce && (
-          <button
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play animation" : "Pause animation"}
-            className="rounded-md border border-line px-2.5 py-1 hover:text-ink"
-          >
-            {paused ? "play" : "pause"}
-          </button>
-        )}
-      </figcaption>
+      {!reduce && (
+        <button
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play animation" : "Pause animation"}
+          className="ml-auto mt-3 block rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted hover:text-ink"
+        >
+          {paused ? "play" : "pause"}
+        </button>
+      )}
     </figure>
   );
 }
