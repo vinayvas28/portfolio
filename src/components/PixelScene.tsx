@@ -37,14 +37,13 @@ export function PixelScene() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const reduce = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    if (reduce || paused || !inView) return;
+    if (reduce || !inView) return;
     const id = setInterval(() => setTick((n) => (n + 1) % END), 250);
     return () => clearInterval(id);
-  }, [reduce, paused, inView]);
+  }, [reduce, inView]);
 
   const t = reduce ? DONE : tick;
   const odd = t % 2;
@@ -134,15 +133,6 @@ export function PixelScene() {
         <Px x={39} y={35} w={18} h={9} c="#2b2e34" />
         <Px x={46} y={44} w={4} h={4} c="#3a3d44" />
       </svg>
-      {!reduce && (
-        <button
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Play animation" : "Pause animation"}
-          className="ml-auto mt-3 block rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted hover:text-ink"
-        >
-          {paused ? "play" : "pause"}
-        </button>
-      )}
     </figure>
   );
 }
