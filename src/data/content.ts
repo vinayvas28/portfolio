@@ -240,6 +240,16 @@ export const ai = {
     stack: ["React", "Node.js", "Azure AI Foundry"],
     features: ["Chat history", "PDF summaries", "Q&A on a pre-loaded PDF", "Dark mode", "PDF export"],
   },
+  fitThali: {
+    name: "FitThali",
+    url: "https://vinayvas28.github.io/fitthali-site/",
+    blurb:
+      "A fitness app for Indian kitchens, coming soon to Android. It plans a day of home food (poha, dal, roti, sabzi) to your calorie target, tracks what you eat, and guides your workouts. The whole app works offline.",
+    howAI:
+      "I build it with Claude from a written spec, one phase at a time, and each phase waits for my go-ahead. The meal planner itself is a fixed algorithm, not an AI call, so it runs without internet and treats diet and allergies as hard rules.",
+    facts: ["150 home-style dishes", "44 workouts", "6 programmes", "131 exercises"],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite", "Supabase"],
+  },
   tools: ["Claude", "v0", "Lovable", "Bolt", "Ollama", "AI Builder"],
 };
 
@@ -363,6 +373,11 @@ export const assistant: { intro: string; fallback: string; smallTalk: string; lo
       keywords: ["contact", "email", "reach", "resume", "cv", "linkedin", "call", "phone"],
       a: "Email vinayvas28@gmail.com or message me on LinkedIn. My resume is linked at the top of the page.",
       link: { label: "Go to contact", href: "#contact" },
+    },
+    {
+      q: "How are unanswered questions logged?",
+      keywords: ["unanswered", "questions logged", "questions are logged"],
+      a: "When I have no written answer, the site sends your question to a small Cloudflare Worker. It strips links and email addresses, skips duplicates, and creates a Jira ticket with the question, your name if you gave one, the date and the page section. Vinay reviews the tickets and adds answers here.",
     },
   ],
 };

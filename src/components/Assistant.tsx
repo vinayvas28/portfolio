@@ -12,6 +12,7 @@ const NOT_YET = `Vinay hasn't written an answer for that yet. Ask him directly a
 export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: assistant.intro, chips: true }]);
   const [input, setInput] = useState("");
+  const [name, setName] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -48,7 +49,7 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
       fetch(assistant.logUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q.slice(0, 300), section: location.hash.slice(1) || undefined }),
+        body: JSON.stringify({ question: q.slice(0, 300), name: name.trim() || undefined, section: location.hash.slice(1) || undefined }),
         keepalive: true,
       }).catch(() => {});
     }
@@ -122,7 +123,23 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
               ))}
             </div>
 
-            <form onSubmit={onSubmit} className="flex gap-2 border-t border-line p-3">
+            <form onSubmit={onSubmit} className="flex flex-wrap gap-2 border-t border-line p-3">
+              {assistant.logUrl && (
+                <>
+                  <label htmlFor="assistant-name" className="sr-only">
+                    Your name (optional)
+                  </label>
+                  <input
+                    id="assistant-name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name (optional)"
+                    autoComplete="name"
+                    maxLength={60}
+                    className="w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none placeholder:text-muted focus:border-accent"
+                  />
+                </>
+              )}
               <label htmlFor="assistant-input" className="sr-only">
                 Your question
               </label>
@@ -140,7 +157,7 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
               </button>
             </form>
             {assistant.logUrl && (
-              <p className="px-3 pb-3 font-mono text-[11px] text-muted">Unanswered questions are logged so Vinay can add answers.</p>
+              <p className="px-3 pb-3 font-mono text-[11px] text-muted">Unanswered questions, and your name if you add it, are logged so Vinay can add answers.</p>
             )}
           </m.section>
         )}

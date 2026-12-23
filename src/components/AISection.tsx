@@ -10,6 +10,7 @@ const WHO = {
 
 export function AISection() {
   const jh = ai.jobHunter;
+  const ft = ai.fitThali;
   return (
     <Section id="ai" label="03 / How I use AI" title="Useful, and kept on a short leash." className="border-y border-line bg-surface">
       <Reveal>
@@ -104,6 +105,27 @@ export function AISection() {
           </Reveal>
         </div>
       </div>
+
+      <Reveal className="mt-10">
+        <div className="rounded-2xl border border-line bg-raised p-6 sm:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 className="text-2xl font-medium tracking-tight">{ft.name}</h3>
+            <a href={ft.url} target="_blank" rel="noreferrer" className="font-mono text-xs text-accent underline-offset-4 hover:underline">
+              Visit the FitThali site →
+            </a>
+          </div>
+          <div className="mt-3 grid gap-4 leading-relaxed text-muted lg:grid-cols-2 lg:gap-10">
+            <p>{ft.blurb}</p>
+            <p>{ft.howAI}</p>
+          </div>
+          <p className="mt-6 font-mono text-xs text-muted">{ft.facts.join(" · ")}</p>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {ft.stack.map((s) => (
+              <Tag key={s}>{s}</Tag>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }

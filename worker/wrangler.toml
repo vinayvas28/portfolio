@@ -4,6 +4,8 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ALLOWED_ORIGIN = "https://vinayvas28.github.io"
+# Jira ticket whose title holds the visitor count.
+VISITOR_ISSUE = "PORT-19"
 # JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN and JIRA_PROJECT_KEY are Worker secrets:
 # set them with `npx wrangler secret put <NAME>`. Never put them in this file.
 

@@ -5,6 +5,9 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./index.css";
 import App from "./App";
+import { countVisit } from "./lib/countVisit";
+
+void countVisit();
 
 const loadFeatures = () => import("./motionFeatures").then((r) => r.default);
 

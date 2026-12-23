@@ -12,6 +12,7 @@ assert.equal(ask("Are you open to relocation?"), "Are you open to relocation?");
 assert.equal(ask("how do you use AI"), "How do you use AI?");
 assert.equal(ask("what's your email"), "How can I contact you?"); // "ai" must not match inside "email"
 assert.equal(ask("Tell me about your degree"), "What's your education?");
+assert.equal(ask("How the unanswered questions are logged ?"), "How are unanswered questions logged?"); // PORT-18
 assert.equal(ask("what is your favourite food"), null);
 for (const item of assistant.qa) assert.equal(ask(item.q), item.q, `own question should match itself: ${item.q}`);
 
