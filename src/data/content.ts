@@ -244,11 +244,8 @@ export const ai = {
     name: "FitThali",
     url: "https://vinayvas28.github.io/fitthali-site/",
     blurb:
-      "A fitness app for Indian kitchens, coming soon to Android. It plans a day of home food (poha, dal, roti, sabzi) to your calorie target, tracks what you eat, and guides your workouts. The whole app works offline.",
-    howAI:
-      "I build it with Claude from a written spec, one phase at a time, and each phase waits for my go-ahead. The meal planner itself is a fixed algorithm, not an AI call, so it runs without internet and treats diet and allergies as hard rules.",
+      "A fitness app for Indian kitchens, coming soon to Android. It plans a day of home food (poha, dal, roti, sabzi) to your calorie target and diet, and lets you swap any dish for a similar one. Log meals by the piece, katori or gram, follow guided workouts at home or in a gym, and see your progress as a 7-day average. The whole app works offline.",
     facts: ["150 home-style dishes", "44 workouts", "6 programmes", "131 exercises"],
-    stack: ["React Native", "Expo", "TypeScript", "SQLite", "Supabase"],
   },
   tools: ["Claude", "v0", "Lovable", "Bolt", "Ollama", "AI Builder"],
 };

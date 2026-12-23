@@ -114,16 +114,8 @@ export function AISection() {
               Visit the FitThali site →
             </a>
           </div>
-          <div className="mt-3 grid gap-4 leading-relaxed text-muted lg:grid-cols-2 lg:gap-10">
-            <p>{ft.blurb}</p>
-            <p>{ft.howAI}</p>
-          </div>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted">{ft.blurb}</p>
           <p className="mt-6 font-mono text-xs text-muted">{ft.facts.join(" · ")}</p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {ft.stack.map((s) => (
-              <Tag key={s}>{s}</Tag>
-            ))}
-          </div>
         </div>
       </Reveal>
     </Section>
